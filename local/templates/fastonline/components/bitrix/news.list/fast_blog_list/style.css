@@ -1,0 +1,329 @@
+:root {
+    --purple: #8a53ff;
+    --white: #ffffff;
+    --gray: #f4f4f9;
+    --gray-powder: #a2a2bf;
+    --lilac: #b287fd;
+    --black: #222222;
+    --gray-dark: #777a7a;
+}
+
+.blog-page-wrapper {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--gray);
+    color: var(--black);
+    padding: 60px 0;
+}
+
+.blog-container {
+    max-width: 1410px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.blog-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Tabs */
+.blog-tabs {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.blog-tab {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 60px;
+    border-radius: 15px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.48px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    border: none;
+    background-color: var(--white);
+    color: var(--purple);
+    text-decoration: none;
+}
+
+.blog-tab:focus {
+    outline: none;
+}
+
+.blog-tab.active,
+.blog-tab:hover {
+    background-color: var(--purple);
+    color: var(--white);
+}
+
+/* Cards Grid */
+.blog-cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    max-width: 1410px;
+    justify-content: flex-start;
+}
+
+.blog-card {
+    background-color: var(--white);
+    border: 1px solid #d2d2e0;
+    border-radius: 20px;
+    width: 330px;
+    height: 427.19px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    padding-bottom: 20px;
+    box-shadow: 20px 20px 50px 0px rgba(65, 78, 124, 0.15);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 20px 25px 60px 0px rgba(65, 78, 124, 0.2);
+}
+
+.blog-card-image-wrapper {
+    background-color: var(--gray);
+    height: 210px;
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+    position: relative;
+}
+
+.blog-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.blog-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 20px;
+    padding-right: 1px;
+    padding-top: 30px;
+    padding-bottom: 60px;
+    flex: 1;
+}
+
+.blog-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.blog-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 290px;
+}
+
+.blog-card-category {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--gray-powder);
+}
+
+.blog-card-date {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--gray-powder);
+}
+
+.blog-card-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--black);
+    width: 290px;
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    text-indent: 0;
+}
+
+.blog-card-title.highlight {
+    color: var(--purple);
+}
+
+.blog-card-time {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 1px;
+}
+
+.blog-time-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.blog-time-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--gray-dark);
+}
+
+.blog-time-text.highlight {
+    color: var(--lilac);
+}
+
+/* Button */
+.blog-show-more-btn {
+    background-color: var(--purple);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 60px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--white);
+    letter-spacing: -0.54px;
+    transition: opacity 0.3s ease;
+    text-decoration: none;
+}
+
+.blog-show-more-btn:hover {
+    opacity: 0.9;
+}
+
+/* Pagination */
+.blog-pagination-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    align-items: center;
+}
+
+.blog-pagination {
+    display: flex;
+    gap: 8.5px;
+    align-items: flex-start;
+}
+
+.blog-pagination-item {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--black);
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.blog-pagination-item:hover {
+    background-color: rgba(138, 83, 255, 0.1);
+}
+
+.blog-pagination-item.active {
+    background-color: var(--purple);
+    color: var(--white);
+}
+
+.blog-pagination-arrow {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    background: transparent;
+}
+
+.blog-pagination-arrow:hover {
+    background-color: rgba(138, 83, 255, 0.1);
+}
+
+.blog-pagination-arrow img {
+    width: 7.5px;
+    height: 13.5px;
+}
+
+.blog-pagination-arrow.prev img {
+    transform: rotate(180deg) scaleY(-1);
+}
+
+/* Стили для стандартной пагинации Bitrix */
+.blog-pagination a,
+.blog-pagination span {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--black);
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.blog-pagination a:hover {
+    background-color: rgba(138, 83, 255, 0.1);
+}
+
+.blog-pagination .bx-active {
+    background-color: var(--purple);
+    color: var(--white);
+}

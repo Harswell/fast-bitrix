@@ -1,0 +1,36 @@
+node_modules
+
+# Bitrix core and runtime
+/bitrix/
+/upload/
+/bitrix/backup/
+/bitrix/cache/
+/bitrix/managed_cache/
+/bitrix/stack_cache/
+/bitrix/html_pages/
+/bitrix/tmp/
+/bitrix/logs/
+/tmp/
+
+# Bitrix environment config (secrets)
+/bitrix/php_interface/dbconn.php
+/bitrix/php_interface/.settings.php
+/bitrix/php_interface/.settings_extra.php
+/local/php_interface/dbconn.php
+/local/php_interface/.settings.php
+/local/php_interface/.settings_extra.php
+
+# Exclude docs/scripts from repo
+*.md
+*.py
+*.ps1
+mcp.json.example
+
+# OS / editor
+.playwright-mcp/
+*.zip
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

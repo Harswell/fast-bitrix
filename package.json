@@ -1,0 +1,16 @@
+{
+  "name": "bitrix",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "vibe-kanban": "vibe-kanban",
+    "kanban": "vibe-kanban",
+    "vibe-kanban:debug": "vibe-kanban"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

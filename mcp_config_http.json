@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "figma-http": {
+      "command": "python",
+      "args": [
+        "C:\\OSPanel\\domains\\bitrix\\mcp_http_adapter.py"
+      ],
+      "env": {}
+    }
+  }
+}
+
+

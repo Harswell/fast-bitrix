@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог - fast.online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple: #8a53ff;
+            --white: #ffffff;
+            --gray: #f4f4f9;
+            --gray-powder: #a2a2bf;
+            --lilac: #b287fd;
+            --black: #222222;
+            --gray-dark: #777a7a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--gray);
+            color: var(--black);
+            padding: 60px 0;
+        }
+
+        .container {
+            max-width: 1410px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .blog-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .tab {
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 60px;
+            border-radius: 15px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.48px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background-color: var(--purple);
+            color: var(--white);
+        }
+
+        .tab:not(.active) {
+            background-color: var(--white);
+            color: var(--purple);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            width: 1410px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid #d2d2e0;
+            border-radius: 20px;
+            width: 330px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            overflow: hidden;
+            padding-bottom: 20px;
+            box-shadow: 20px 20px 50px 0px rgba(65, 78, 124, 0.15);
+        }
+
+        .card-image-wrapper {
+            background-color: var(--gray);
+            height: 210px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .card-image {
+            position: absolute;
+            height: 241px;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 330px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-left: 20px;
+            padding-right: 1px;
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 290px;
+        }
+
+        .card-category {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--gray-powder);
+        }
+
+        .card-date {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--gray-powder);
+        }
+
+        .card-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--black);
+            width: 290px;
+            white-space: pre-wrap;
+        }
+
+        .card-title.highlight {
+            color: var(--purple);
+        }
+
+        .card-time {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .time-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .time-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--gray-dark);
+        }
+
+        .time-text.highlight {
+            color: var(--lilac);
+        }
+
+        .card.high-card {
+            height: 426px;
+        }
+
+        .card.high-card .card-header {
+            height: 121px;
+        }
+
+        .card.high-card .card-title {
+            height: 91px;
+        }
+
+        /* Button */
+        .show-more-btn {
+            background-color: var(--purple);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 60px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--white);
+            letter-spacing: -0.54px;
+            transition: opacity 0.3s ease;
+        }
+
+        .show-more-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Pagination */
+        .pagination-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 8.5px;
+            align-items: flex-start;
+        }
+
+        .pagination-item {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+        }
+
+        .pagination-item:hover {
+            background-color: rgba(138, 83, 255, 0.1);
+        }
+
+        .pagination-item.active {
+            background-color: var(--purple);
+        }
+
+        .pagination-item.active .pagination-number {
+            color: var(--white);
+        }
+
+        .pagination-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--black);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .pagination-arrow {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+        }
+
+        .pagination-arrow:hover {
+            background-color: rgba(138, 83, 255, 0.1);
+        }
+
+        .pagination-arrow img {
+            width: 7.5px;
+            height: 13.5px;
+        }
+
+        .pagination-arrow.prev img {
+            transform: rotate(180deg) scaleY(-1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="blog-wrapper">
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab active">Все</div>
+                <div class="tab">Статьи</div>
+                <div class="tab">Обновления</div>
+                <div class="tab">Акции и скидки</div>
+                <div class="tab">События</div>
+                <div class="tab">Видео</div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/af9c1d66c7c7e13a543f02a769ca93d7fc281c83.png" alt="Прямой эфир 31.01">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Новости</span>
+                                <span class="card-date">28 января 2024</span>
+                            </div>
+                            <h3 class="card-title highlight">Прямой эфир 31.01: Награждаем лучшие сайты 2023 года и отвечаем на вопросы</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/79e21da3c189cb687dc32a14783138c29808b9d4.svg" alt="Time" class="time-icon">
+                            <span class="time-text highlight">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/d19131ac5b0eaf6f26467ffd3bf7e961fa5236ed.png" alt="АспроWeb">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Обновления</span>
+                                <span class="card-date">13 января 2024</span>
+                            </div>
+                            <h3 class="card-title">АспроWeb: раскрываем тренды, разоблачаем мифы! Как продвигать бизнес в 2024 году</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/2c6c202202b462501a95303854ab931086fe0283.png" alt="Обновление Аспро">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Новости</span>
+                                <span class="card-date">8 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Улучшенные маркетинговые окна и карта в разделе «Проекты» — обновление Аспро: Максимум 2.3.0</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card high-card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/ff3af826c54770914ee0a1def990858bea9e12bb.png" alt="Повышаем конверсию">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Видео</span>
+                                <span class="card-date">10 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Повышаем конверсию сайта! Как подключать маркетинговые окна?</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card high-card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/5525fb78a22b297a25bb0d7363050d5924fc408d.png" alt="Повышаем конверсию">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Видео</span>
+                                <span class="card-date">10 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Повышаем конверсию сайта! Как подключать маркетинговые окна?</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/ec704ef71253b3e5567ec4670f03b6f32875745b.png" alt="АспроWeb">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Обновления</span>
+                                <span class="card-date">13 января 2024</span>
+                            </div>
+                            <h3 class="card-title">АспроWeb: раскрываем тренды, разоблачаем мифы! Как продвигать бизнес в 2024 году</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/a321b9819b83cba2925ba0b013d46d3455f9ec9f.png" alt="Обновление Аспро">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Новости</span>
+                                <span class="card-date">8 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Улучшенные маркетинговые окна и карта в разделе «Проекты» — обновление Аспро: Максимум 2.3.0</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="card high-card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/b2d9f483a7d92bc97bff6083e09537469e380a6b.png" alt="Повышаем конверсию">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Видео</span>
+                                <span class="card-date">10 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Повышаем конверсию сайта! Как подключать маркетинговые окна?</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="card high-card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/6211fde75578b1de97c1ef0ab968344bf7d04f2e.png" alt="Повышаем конверсию">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Видео</span>
+                                <span class="card-date">10 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Повышаем конверсию сайта! Как подключать маркетинговые окна?</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/03729f8a50b30814c4b79acdf46539617a0e13c7.png" alt="АспроWeb">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Обновления</span>
+                                <span class="card-date">13 января 2024</span>
+                            </div>
+                            <h3 class="card-title">АспроWeb: раскрываем тренды, разоблачаем мифы! Как продвигать бизнес в 2024 году</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/4badbda3104921cfc327366f3a9d727c30c96193.png" alt="Обновление Аспро">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Новости</span>
+                                <span class="card-date">8 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Улучшенные маркетинговые окна и карта в разделе «Проекты» — обновление Аспро: Максимум 2.3.0</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="card high-card">
+                    <div class="card-image-wrapper">
+                        <div class="card-image">
+                            <img src="http://localhost:3845/assets/83f4eca53af0620a83f630121bd6ac95a00898d1.png" alt="Повышаем конверсию">
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-meta">
+                                <span class="card-category">Видео</span>
+                                <span class="card-date">10 января 2024</span>
+                            </div>
+                            <h3 class="card-title">Повышаем конверсию сайта! Как подключать маркетинговые окна?</h3>
+                        </div>
+                        <div class="card-time">
+                            <img src="http://localhost:3845/assets/7a2d4f1fb533232ea7f23b8639269593f814e30f.svg" alt="Time" class="time-icon">
+                            <span class="time-text">7 минут</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination Section -->
+            <div class="pagination-wrapper">
+                <button class="show-more-btn">Показать еще +10</button>
+                <div class="pagination">
+                    <button class="pagination-arrow prev">
+                        <img src="http://localhost:3845/assets/c2930b45f7259e5ff87c4e77099f42798773388d.svg" alt="Previous" style="width: 7.5px; height: 13.5px;">
+                    </button>
+                    <button class="pagination-item">
+                        <span class="pagination-number">1</span>
+                    </button>
+                    <button class="pagination-item">
+                        <span class="pagination-number">2</span>
+                    </button>
+                    <button class="pagination-item">
+                        <span class="pagination-number">3</span>
+                    </button>
+                    <button class="pagination-item active">
+                        <span class="pagination-number">4</span>
+                    </button>
+                    <button class="pagination-item">
+                        <span class="pagination-number">...</span>
+                    </button>
+                    <button class="pagination-item">
+                        <span class="pagination-number">10</span>
+                    </button>
+                    <button class="pagination-arrow next">
+                        <img src="http://localhost:3845/assets/cf670fa63bd04b157df96068f8e6e30863d73cea.svg" alt="Next" style="width: 7.5px; height: 13.5px;">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
